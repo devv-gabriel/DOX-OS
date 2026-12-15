@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DOX-OS 1.0 — Sistema operacional acadêmico para x86-64</title>
+<meta name="description" content="DOX-OS: sistema operacional acadêmico de código fechado para x86-64, com ambiente gráfico VGA, camada POSIX, C/C++, Lua 5.4.9 e compilador interno.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23008080'/><text x='50' y='68' font-size='58' text-anchor='middle' font-family='monospace' font-weight='bold' fill='white'>DX</text></svg>">
+<style>
+:root{--teal:#008080;--navy:#000080;--silver:#c0c0c0;--gray:#808080;--ink:#111;--paper:#fff;--lime:#00ff00}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--teal);color:var(--ink);font:16px/1.6 "Segoe UI",Tahoma,Verdana,sans-serif}
+a{color:var(--navy)}
+code,pre,kbd{font-family:"Cascadia Mono",Consolas,"Courier New",monospace}
+.bevel{background:var(--silver);border:2px solid;border-color:#fff var(--gray) var(--gray) #fff;box-shadow:1px 1px 0 #000}
+header.top{position:sticky;top:0;z-index:20;background:var(--silver);border-bottom:2px solid #000;display:flex;gap:6px;align-items:center;padding:6px 10px;overflow-x:auto;white-space:nowrap}
+header.top b{background:var(--navy);color:#fff;padding:3px 10px;margin-right:6px}
+header.top a{color:#000;text-decoration:none;padding:3px 9px;border:2px solid;border-color:#fff var(--gray) var(--gray) #fff;font-size:14px}
+header.top a:hover,header.top a.on{border-color:var(--gray) #fff #fff var(--gray);background:#d8d8d8}
+main{max-width:1000px;margin:0 auto;padding:18px 12px 40px}
+.win{margin:0 0 22px;background:var(--silver);border:2px solid;border-color:#fff #000 #000 #fff;box-shadow:3px 3px 0 #004040}
+.win>.tt{background:var(--navy);color:#fff;font-weight:700;padding:4px 8px;display:flex;justify-content:space-between;font-size:15px}
+.win>.tt i{font-style:normal;background:var(--silver);color:#000;padding:0 7px;border:2px solid;border-color:#fff #000 #000 #fff;font-size:12px}
+.win>.bd{margin:8px;background:var(--paper);border:2px solid;border-color:var(--gray) #fff #fff var(--gray);padding:18px 20px}
+h1,h2,h3{line-height:1.2;margin:0 0 10px}
+h2{font-size:1.35rem}h3{font-size:1.05rem;margin-top:22px;color:var(--navy)}
+.hero .bd{background:#000;color:var(--lime);font-family:Consolas,monospace}
+.hero h1{font-size:clamp(2rem,6vw,3.4rem);letter-spacing:2px;color:#fff}
+.hero p{color:#b8ffb8;max-width:62ch}
+.cur::after{content:"█";animation:b 1s steps(1) infinite}@keyframes b{50%{opacity:0}}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{display:inline-block;background:var(--silver);color:#000;text-decoration:none;padding:7px 16px;border:2px solid;border-color:#fff #000 #000 #fff;font:600 14px Tahoma,sans-serif}
+.btn:active{border-color:#000 #fff #fff #000}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.card{border:2px solid;border-color:#fff var(--gray) var(--gray) #fff;background:#ececec;padding:12px}
+.card b{display:block;color:var(--navy);margin-bottom:2px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}
+.stats div{flex:1 1 120px;background:#000;color:var(--lime);padding:8px 10px;font-family:monospace;text-align:center}
+.stats strong{display:block;font-size:1.3rem;color:#fff}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0}
+th,td{border:1px solid #999;padding:5px 8px;text-align:left;vertical-align:top}
+th{background:var(--silver)}
+.tw{overflow-x:auto}
+pre{background:#101018;color:#e8e8e8;padding:12px 14px;overflow-x:auto;font-size:13px;margin:10px 0;position:relative;border:2px solid #444}
+:not(pre)>code{background:#e6e6e6;padding:0 4px;font-size:.9em}
+.cp{position:absolute;right:6px;top:6px;font:11px Tahoma;cursor:pointer;background:var(--silver);border:2px solid;border-color:#fff #000 #000 #fff;padding:1px 7px}
+.tabs{display:flex;gap:2px;margin-top:10px}
+.tabs button{font:600 13px Tahoma;padding:5px 14px;background:#ddd;border:2px solid;border-color:#fff var(--gray) transparent #fff;cursor:pointer}
+.tabs button.on{background:#fff;position:relative;top:2px}
+.pane{display:none}.pane.on{display:block}
+.note{border-left:6px solid #c00;background:#fff0f0;padding:8px 12px;margin:12px 0}
+.info{border-left:6px solid var(--navy);background:#eef;padding:8px 12px;margin:12px 0}
+kbd{background:#eee;border:1px solid #888;border-bottom-width:3px;padding:0 5px;font-size:.85em}
+ul{padding-left:20px}li{margin:2px 0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.layers div{border:2px solid #000;padding:8px 12px;margin:0 0 -2px;background:#f4f4f4}
+.layers div:nth-child(2){background:#dfe}.layers div:nth-child(3){background:#ffd}
+footer{text-align:center;color:#fff;padding:20px 12px 40px;font-size:14px}
+footer a{color:#cff}
+@media(max-width:600px){.win>.bd{padding:12px}}
+</style>
+</head>
+<body>
+<header class="top" id="nav">
+<b>DOX-OS</b>
+<a href="#visao">Visão geral</a><a href="#requisitos">Requisitos</a><a href="#instalar">Instalação</a>
+<a href="#gui">Ambiente gráfico</a><a href="#shell">Prompt e consola</a><a href="#arq">Arquitetura</a>
+<a href="#arquivos">Arquivos</a><a href="#dev">Programação</a><a href="#posix">POSIX</a>
+<a href="#lua">Lua</a><a href="#cc">Compilador</a><a href="#limites">Limitações</a><a href="#licenca">Licença</a>
+</header>
+
+<main>
+<section class="win hero" id="topo">
+<div class="tt"><span>C:\DOX&gt; INICIO.EXE</span><i>_</i></div>
+<div class="bd">
+<p>sistema operacional acadêmico · x86-64 · código fechado</p>
+<h1>DOX-OS 1.0<span class="cur"></span></h1>
+<p>Um sistema experimental para estudo, ensino e pesquisa: núcleo próprio, ambiente gráfico VGA inspirado no Windows 3.11, processos protegidos por memória, camada POSIX, C/C++, Lua 5.4.9 e um compilador que roda dentro do próprio sistema.</p>
+<div class="btns">
+<a class="btn" href="#instalar">Começar</a>
+<a class="btn" href="#dev">Documentação da API</a>
+<a class="btn" href="https://github.com/devv-gabriel/DOX-OS">Repositório no GitHub</a>
+</div>
+<div class="stats">
+<div><strong>640×480</strong>16 cores VGA</div>
+<div><strong>256 MiB</strong>RAM recomendada</div>
+<div><strong>4 GiB</strong>persistência USB</div>
+<div><strong>Lua 5.4.9</strong>incluído</div>
+</div>
+</div>
+</section>
+
+<section class="win" id="visao">
+<div class="tt"><span>Visão geral</span><i>_</i></div>
+<div class="bd">
+<p>O DOX-OS foi concebido como um sistema completo para experimentação acadêmica em sistemas operacionais, interfaces gráficas, linguagens de programação e compatibilidade de software. Ele <b>não é Windows nem Linux</b> e não executa binários desses sistemas: a compatibilidade é de código-fonte e de comportamento de API.</p>
+<div class="grid">
+<div class="card"><b>Núcleo próprio</b>Para computadores e máquinas virtuais x86-64, com boot por ISO, máquina virtual ou pendrive.</div>
+<div class="card"><b>Ambiente gráfico</b>VGA 640×480×16, Gerenciador de Programas, janelas móveis, menus, terminais e gerenciador de arquivos.</div>
+<div class="card"><b>Processos protegidos</b>Cada aplicação tem seu espaço de endereçamento. Uma falha derruba, em regra, só o processo responsável.</div>
+<div class="card"><b>Escalonamento preemptivo</b>Um laço infinito não monopoliza o processador.</div>
+<div class="card"><b>POSIX amplo</b><code>fork</code>, <code>exec</code>, pipes, sinais, fios, <code>termios</code>, <code>poll</code> e mais, sem pretender ser certificado.</div>
+<div class="card"><b>C, C++ e Lua</b>API nativa em português do Brasil, módulo gráfico <code>dox</code> para Lua e compilador interno.</div>
+<div class="card"><b>FAT32 gravável</b>Nomes 8.3, unidades C: e D:, persistência opcional em pendrive de até 4 GiB.</div>
+<div class="card"><b>Consola estilo DOS</b>Recuperação e administração com comandos clássicos, <code>.BAT</code> e <code>AUTOEXEC.BAT</code>.</div>
+</div>
+</div>
+</section>
+
+<section class="win" id="requisitos">
+<div class="tt"><span>Requisitos e compatibilidade</span><i>_</i></div>
+<div class="bd cols">
+<div>
+<h3>Suportado</h3>
+<ul>
+<li>Processador ou VM <b>x86-64</b></li>
+<li>Boot <b>BIOS</b> ou <b>UEFI em modo CSM/legado</b></li>
+<li>VGA compatível com 640×480×16</li>
+<li>Teclado PS/2 ou USB via <b>UHCI</b>; rato PS/2</li>
+<li>Armazenamento ATA ou USB via UHCI</li>
+<li>256 MiB de RAM recomendados</li>
+</ul>
+</div>
+<div>
+<h3>Não suportado na 1.0</h3>
+<ul>
+<li>UEFI puro (sem CSM) e Secure Boot</li>
+<li>ARM, RISC-V e outras arquiteturas</li>
+<li>USB OHCI, EHCI, xHCI e hubs</li>
+<li>NVMe e AHCI</li>
+<li>Rede, sockets e aceleração gráfica</li>
+<li>Outras resoluções no ambiente gráfico</li>
+<li>Programas DOS 16 bits, binários Windows/Linux e bibliotecas dinâmicas</li>
+</ul>
+</div>
+<div style="grid-column:1/-1" class="info">Em computadores apenas com USB 3/xHCI, o firmware pode carregar a etapa inicial, mas o DOX-OS pode não reconhecer teclado ou armazenamento depois de assumir o controle.</div>
+</div>
+</section>
+
+<section class="win" id="instalar">
+<div class="tt"><span>Inicialização e instalação</span><i>_</i></div>
+<div class="bd">
+<p>O DOX-OS é distribuído em uma <b>única ISO híbrida</b>: serve para CD/DVD, máquina virtual ou gravação em pendrive. Para testar rapidamente:</p>
+<pre><button class="cp">copiar</button>qemu-system-x86_64 -cdrom dox-os.iso -boot d -m 256M</pre>
+<h3>Sem persistência</h3>
+<p>Rodando só a ISO, o sistema aparece como unidade <b>C: em memória</b>: ideal para demonstração, mas as alterações somem ao desligar ou reiniciar.</p>
+<h3>Com persistência em pendrive</h3>
+<p>O instalador acadêmico autorizado cria duas partições: (1) imagem inicializável; (2) persistência FAT32 rotulada <code>DOXOS</code>, de até 4 GiB, montada como C:.</p>
+<div class="note"><b>Atenção:</b> a instalação apaga todo o conteúdo do pendrive. Confira o dispositivo e mantenha backup.</div>
+<p>O instalador, <code>instalar_no_usb.py</code>, usa só a biblioteca padrão do Python 3, aceita apenas unidades USB removíveis, recusa discos internos e partições soltas, e exige digitar <code>APAGAR</code> para confirmar.</p>
+<div class="tabs" data-t><button class="on">Linux</button><button>Windows</button><button>macOS</button></div>
+<div class="pane on"><pre><button class="cp">copiar</button>python3 instalar_no_usb.py --listar
+sudo python3 instalar_no_usb.py --dispositivo /dev/sdb</pre></div>
+<div class="pane"><pre><button class="cp">copiar</button>:: terminal como administrador
+py instalar_no_usb.py --listar
+py instalar_no_usb.py --dispositivo 2</pre></div>
+<div class="pane"><pre><button class="cp">copiar</button>python3 instalar_no_usb.py --listar
+sudo python3 instalar_no_usb.py --dispositivo /dev/disk2</pre></div>
+<h3>Opções do instalador</h3>
+<div class="tw"><table>
+<tr><th>Opção</th><th>Comportamento</th></tr>
+<tr><td><code>--iso caminho</code></td><td>Informa explicitamente a ISO</td></tr>
+<tr><td><code>--listar</code></td><td>Lista só as unidades USB removíveis aceitas</td></tr>
+<tr><td><code>--dispositivo destino</code></td><td>Seleciona o pendrive</td></tr>
+<tr><td><code>--persistencia-mib N</code></td><td>Persistência entre 64 e 4096 MiB</td></tr>
+<tr><td><code>--manter-persistencia</code></td><td>Regrava a parte de boot e preserva uma persistência <code>DOXOS</code> existente</td></tr>
+<tr><td><code>--simular</code></td><td>Valida o destino e mostra o leiaute sem gravar</td></tr>
+<tr><td><code>--confirmar-apagar</code></td><td>Dispensa a pergunta interativa (use só com o destino já conferido)</td></tr>
+<tr><td><code>--imagem arquivo</code></td><td>Cria um arquivo de imagem para teste em VM</td></tr>
+<tr><td><code>--tamanho-total-mib N</code></td><td>Tamanho total do arquivo criado por <code>--imagem</code></td></tr>
+</table></div>
+<h3>Menu de boot</h3>
+<p>Oferece inicialização normal (com ambiente gráfico) e inicialização de recuperação (só consola de texto), útil quando o modo gráfico não responde no equipamento.</p>
+</div>
+</section>
+
+<section class="win" id="gui">
+<div class="tt"><span>Ambiente gráfico</span><i>_</i></div>
+<div class="bd">
+<p>VGA 640×480 com 16 cores, inspirado no Windows 3.11, executado como <b>processo protegido separado</b>, e não como parte inseparável do núcleo.</p>
+<div class="cols">
+<div>
+<h3>Gerenciador de Programas</h3>
+<div class="tw"><table>
+<tr><th>Item</th><th>Ação</th></tr>
+<tr><td>Lua</td><td>Interpretador em terminal gráfico</td></tr>
+<tr><td>Lua Janela</td><td>Demonstração gráfica em Lua</td></tr>
+<tr><td>Prompt</td><td>Prompt POSIX</td></tr>
+<tr><td>Compilador</td><td>Terminal para o compilador interno</td></tr>
+<tr><td>Arquivos</td><td>Navega volumes, abre textos, executa programas</td></tr>
+<tr><td>Desenho / Janela C++</td><td>Demos em C e C++</td></tr>
+<tr><td>Sobre / Sair</td><td>Informações / volta à consola de texto</td></tr>
+</table></div>
+</div>
+<div>
+<h3>Atalhos</h3>
+<div class="tw"><table>
+<tr><td><kbd>Alt</kbd>+<kbd>Tab</kbd></td><td>Alterna janelas</td></tr>
+<tr><td><kbd>Alt</kbd>+<kbd>F4</kbd></td><td>Fecha a janela ativa</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Esc</kbd></td><td>Gerenciador de Programas</td></tr>
+<tr><td><kbd>Esc</kbd></td><td>Fecha menus</td></tr>
+<tr><td>Duplo clique na barra</td><td>Maximiza/restaura</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>C</kbd> / <kbd>Z</kbd></td><td>Interrompe / suspende o processo no terminal</td></tr>
+</table></div>
+</div>
+</div>
+<p>Janelas podem ser movidas, minimizadas, maximizadas e restauradas; minimizadas ficam na parte inferior. O gerenciador de arquivos executa <code>.ELF</code> e <code>.LUA</code> e exibe textos de até 256 KiB (até 160 entradas por pasta). Ainda não há roda do rato, seleção/cópia em terminais nem arrastar ícones.</p>
+</div>
+</section>
+
+<section class="win" id="shell">
+<div class="tt"><span>Prompt POSIX e consola DOS</span><i>_</i></div>
+<div class="bd cols">
+<div>
+<h3>Prompt POSIX</h3>
+<p>Comandos internos: <code>cd</code>, <code>pwd</code>, <code>ls</code>/<code>dir</code>, <code>cat</code>/<code>type</code>, <code>echo</code>, <code>set</code>, <code>export</code>, <code>unset</code>, <code>kill</code>, <code>ps</code>, <code>clear</code>/<code>limpar</code>, <code>ajuda</code>/<code>help</code>, <code>exit</code>/<code>sair</code>.</p>
+<p>Também aceita redirecionamento (<code>&lt;</code>, <code>&gt;</code>, <code>&gt;&gt;</code>), pipes (<code>|</code>), segundo plano (<code>&amp;</code>), aspas, <code>$VAR</code> e <code>$?</code>, além de scripts <code>.lua</code>.</p>
+</div>
+<div>
+<h3>Consola de recuperação estilo DOS</h3>
+<p>Aparece ao sair do ambiente gráfico ou no boot de recuperação. <code>GUI</code> (ou <code>AMBIENTE</code>/<code>WIN</code>) reabre o ambiente.</p>
+<div class="tw"><table>
+<tr><td>Sistema</td><td><code>AJUDA SOBRE MEMORIA DATA HORA REINICIAR DESLIGAR LIMPAR</code></td></tr>
+<tr><td>Arquivos</td><td><code>DIR CD MD RD DEL COPY REN TIPO MOSTRAR ARVORE PROCURAR COMPARAR ATRIB</code></td></tr>
+<tr><td>Volumes</td><td><code>VOL ROTULO VERIFICAR FORMATAR</code></td></tr>
+<tr><td>Ambiente</td><td><code>ECO DEFINIR CAMINHO CONVITE</code></td></tr>
+<tr><td>Tarefas</td><td><code>PROCESSOS TAREFAS TRAVAR SUSPENDER RETOMAR</code></td></tr>
+<tr><td>Hardware</td><td><code>USB PCI DISCO</code></td></tr>
+</table></div>
+<p>Aceita apelidos clássicos (<code>CLS</code>, <code>DIR</code>, <code>TYPE</code>, <code>MEM</code>, <code>CHKDSK</code>…), arquivos <code>.BAT</code> com <code>%1</code>, <code>GOTO</code>, <code>IF EXIST</code>, e <code>AUTOEXEC.BAT</code>.</p>
+</div>
+<div style="grid-column:1/-1" class="note">Comandos como <code>FORMATAR</code> e <code>DEL</code> podem apagar arquivos dos volumes montados. Use com cautela.</div>
+</div>
+</section>
+
+<section class="win" id="arq">
+<div class="tt"><span>Arquitetura e comportamento</span><i>_</i></div>
+<div class="bd">
+<div class="layers">
+<div><b>3. Aplicações</b>: processos protegidos que usam só APIs públicas, sem acesso ao núcleo nem ao hardware gráfico.</div>
+<div><b>2. Servidor gráfico</b>: processo protegido que compõe a área de trabalho e apresenta o quadro na VGA. Se falhar, o núcleo restaura o modo texto e devolve o controle à consola.</div>
+<div><b>1. Núcleo</b>: escalonamento, memória, arquivos, dispositivos, processos, sinais, terminais, janelas e chamadas de sistema.</div>
+</div>
+<div class="cols">
+<div>
+<h3>Proteção de memória</h3>
+<p>Cada processo tem seu espaço de endereçamento: não lê nem escreve memória alheia, não acessa a do núcleo, não toca a VGA nem portas de E/S. Páginas são alocadas sob demanda e o <code>fork</code> usa copy-on-write.</p>
+<h3>Escalonamento</h3>
+<p>Preemptivo, por temporizador, com prioridades fixas e rodízio entre iguais. Preserva estado de ponto flutuante e vetorial. Não é um sistema de tempo real certificado.</p>
+<h3>Falhas de aplicações</h3>
+<p>Acesso inválido, instrução inválida ou erro aritmético viram <code>SIGSEGV</code>, <code>SIGILL</code> ou <code>SIGFPE</code>. Sem tratador, só o processo faltoso morre, e o pai recebe o estado de término.</p>
+<h3>Comunicação</h3>
+<p>Processos, fios, mutexes, variáveis de condição, spinlocks, semáforos sem nome, canais, sinais e superfícies gráficas compartilhadas de forma controlada.</p>
+</div>
+<div>
+<h3>Limites atuais</h3>
+<div class="tw"><table>
+<tr><th>Recurso</th><th>Limite</th></tr>
+<tr><td>Processos</td><td>32</td></tr>
+<tr><td>Fios/tarefas</td><td>64</td></tr>
+<tr><td>Descritores por processo</td><td>64</td></tr>
+<tr><td>Canais</td><td>32</td></tr>
+<tr><td>Terminais</td><td>16</td></tr>
+<tr><td>Janelas</td><td>32</td></tr>
+<tr><td>Região de programa por processo</td><td>64 MiB</td></tr>
+<tr><td>Pilha de usuário por processo</td><td>4 MiB</td></tr>
+<tr><td>Tela</td><td>640×480, 16 cores</td></tr>
+<tr><td>Persistência USB</td><td>até 4 GiB</td></tr>
+</table></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="win" id="arquivos">
+<div class="tt"><span>Sistema de arquivos e caminhos</span><i>_</i></div>
+<div class="bd cols">
+<div>
+<h3>Unidades</h3>
+<ul>
+<li>Volume ATA FAT32 → <b>C:</b>; volume USB extra → <b>D:</b></li>
+<li>Sem ATA, mas com persistência USB válida → ela vira <b>C:</b></li>
+<li>Sem volume persistente → a ISO fornece <b>C: em memória</b></li>
+<li>Programas em <code>\PROGRAMA</code>; ambiente em <code>\DOX</code></li>
+</ul>
+<h3>Regras de nomes</h3>
+<ul>
+<li>Formato <b>8.3</b>; nomes longos são recusados, nunca truncados em silêncio</li>
+<li>Disco em maiúsculas, busca sem diferenciar caixa, listagens POSIX em minúsculas</li>
+<li>Sem links simbólicos ou duros e sem permissões multiusuário</li>
+</ul>
+</div>
+<div>
+<h3>Caminhos</h3>
+<div class="tw"><table>
+<tr><td><code>/c/...</code></td><td>Unidade C:</td></tr>
+<tr><td><code>/d/...</code></td><td>Unidade D:</td></tr>
+<tr><td><code>/...</code></td><td>Raiz da unidade atual</td></tr>
+<tr><td><code>C:\PROGRAMA\LUA.ELF</code></td><td>Estilo DOS</td></tr>
+<tr><td><code>/dev/null</code>, <code>/dev/zero</code></td><td>Dispositivos nulo e de zeros</td></tr>
+<tr><td><code>/dev/tty</code>, <code>/dev/console</code></td><td>Terminal e consola</td></tr>
+</table></div>
+</div>
+</div>
+</section>
+
+<section class="win" id="dev">
+<div class="tt"><span>Programação em C e C++</span><i>_</i></div>
+<div class="bd">
+<p>Programas são executáveis <b>ELF64</b> ligados estaticamente, rodando como processos protegidos. A mistura de idiomas é intencional: a API nativa está em pt-BR (sem acentos nos identificadores), enquanto C, C++, POSIX e Lua mantêm seus nomes em inglês.</p>
+<p>Ponto de entrada: <code>principal</code> (nativo) ou <code>main</code> (portável). Se ambos existirem, <code>principal</code> vence. Os macros <code>DOXOS</code> e <code>__DOXOS__</code> permitem detectar o sistema.</p>
+<h3>Exemplo: janela em C</h3>
+<pre><button class="cp">copiar</button>#include &lt;doxos.h&gt;
+#include &lt;doxos/janela.h&gt;
+
+int principal(int argc, char **argv) {
+    int j = janela_criar("Ola, DOX-OS", 80, 60, 320, 160);
+    if (j &lt; 0) return 1;
+
+    unsigned char *s = janela_superficie(j);
+    int passo = janela_passo(j), w = janela_largura(j), h = janela_altura(j);
+
+    desenhar_retangulo(s, passo, w, h, 0, 0, w, h, COR_AZUL_MARINHO);
+    desenhar_texto(s, passo, w, h, 20, 20, "Ola, mundo!", COR_BRANCO);
+    janela_apresentar(j);
+
+    struct EventoDaJanela e;
+    while (janela_evento(&amp;e, -1) &gt;= 0 &amp;&amp; e.tipo != EVENTO_FECHAR) {}
+    janela_destruir(j);
+    return 0;
+}</pre>
+<h3>Exemplo: janela em C++</h3>
+<pre><button class="cp">copiar</button>#include &lt;doxos.hpp&gt;
+
+int principal(int, char **) {
+    doxos::Janela j("C++", 80, 60, 320, 160);
+    j.limpar(COR_PRATA);
+    j.circulo(160, 80, 40, COR_VERMELHO);
+    j.texto(20, 10, "doxos::Janela", COR_PRETO);
+    j.apresentar();
+    EventoDaJanela e;
+    while (j.evento(&amp;e) &gt;= 0 &amp;&amp; e.tipo != EVENTO_FECHAR) {}
+    return 0;
+}</pre>
+<div class="info">Exemplos ilustrativos montados a partir das declarações públicas documentadas.</div>
+<h3>Cabeçalhos públicos</h3>
+<div class="tw"><table>
+<tr><th>Cabeçalho</th><th>Conteúdo</th></tr>
+<tr><td><code>&lt;doxos.h&gt;</code></td><td>Entrada nativa, texto, tempo, arquivos simples, informações e processos</td></tr>
+<tr><td><code>&lt;doxos/janela.h&gt;</code></td><td>Janelas, eventos, cores e desenho</td></tr>
+<tr><td><code>&lt;doxos/vga.h&gt;</code></td><td>Interface reservada ao servidor gráfico</td></tr>
+<tr><td><code>&lt;doxos/chamadas.h&gt;</code></td><td>Contrato de chamadas de sistema</td></tr>
+<tr><td><code>&lt;doxos.hpp&gt;</code></td><td>Interface nativa em C++ (<code>namespace doxos</code>)</td></tr>
+<tr><td><code>&lt;gabrieldos.h&gt;</code> / <code>.hpp</code></td><td>Compatibilidade com o nome antigo do projeto</td></tr>
+</table></div>
+<h3>API nativa</h3>
+<div class="tw"><table>
+<tr><th>Função</th><th>O que faz</th></tr>
+<tr><td><code>escrever_texto</code>, <code>escrever_caractere</code></td><td>Escrevem na saída padrão</td></tr>
+<tr><td><code>ler_tecla</code></td><td>Lê um byte da entrada padrão (canônica por padrão; use <code>termios</code> para leitura imediata)</td></tr>
+<tr><td><code>dormir_milissegundos</code>, <code>ceder_processador</code></td><td>Pausa / cede a CPU</td></tr>
+<tr><td><code>milissegundos_desde_a_inicializacao</code></td><td>Tempo desde o boot</td></tr>
+<tr><td><code>ler_arquivo</code>, <code>escrever_arquivo</code>, <code>arquivo_existe</code></td><td>Arquivos simples (mantidos por compatibilidade)</td></tr>
+<tr><td><code>obter_informacoes_do_sistema</code>, <code>listar_processos</code></td><td>Informações de sistema e processos</td></tr>
+<tr><td><code>gerar_processo</code>, <code>esperar_processo</code>, <code>sair_do_programa</code></td><td>Ciclo de vida de processos</td></tr>
+</table></div>
+<h3>API de janelas e desenho</h3>
+<p>Cada janela tem uma superfície de pixels indexados (1 byte, valores 0 a 15). <b>Nada aparece até você apresentar o quadro</b> com <code>janela_apresentar</code> (ou <code>janela_apresentar_trecho</code> para um retângulo). O pixel fica em <code>superficie[y * passo + x]</code>.</p>
+<ul>
+<li>Janelas: <code>janela_criar</code>, <code>janela_criar_descricao</code>, <code>janela_informacoes</code>, <code>janela_destruir</code>, <code>janela_evento</code> (tempo limite −1 espera, 0 consulta, positivo em ms).</li>
+<li>Desenho: <code>desenhar_pixel</code>, <code>_retangulo</code>, <code>_moldura</code>, <code>_linha</code>, <code>_circulo</code>, <code>_texto</code> (fonte 8×16, Latin-1) e <code>largura_do_texto</code>.</li>
+<li>Eventos: fechar, tecla, rato (mover/pressionar/soltar), foco, perder foco, redimensionar, minimizar, restaurar.</li>
+<li>Modificadores: Shift = 1, Ctrl = 2, Alt = 4, Caps Lock = 8.</li>
+</ul>
+<h3>Paleta de 16 cores</h3>
+<div class="stats" style="margin-top:0" id="paleta"></div>
+<h3>Chamadas de sistema</h3>
+<p>Entrada por <code>int 0x80</code>; número em <code>rax</code>; argumentos em <code>rdi, rsi, rdx, r10, r8, r9</code>; retorno em <code>rax</code> (negativo = −<code>errno</code>). Ponteiros do processo são validados e copiados pelo núcleo. Chamadas públicas incluem <code>CHAMADA_SAIR</code> (0), <code>LER</code> (1), <code>ESCREVER</code> (2), <code>ABRIR</code> (3), <code>FECHAR</code> (4), <code>BIFURCAR</code> (15), <code>EXECUTAR_IMAGEM</code> (16), <code>ENVIAR_SINAL</code> (17) e outras, todas em <code>&lt;doxos/chamadas.h&gt;</code>.</p>
+<h3>C++</h3>
+<p>Subconjunto próprio: classes, herança, virtuais, sobrecarga, modelos, <code>new</code>/<code>delete</code>, <code>std::string</code>, <code>std::vector</code>, <code>std::cout</code>/<code>cin</code>. Não presuma <code>std::map</code>, <code>std::thread</code>, fluxos de arquivo completos, exceções ou RTTI em programas compilados externamente.</p>
+</div>
+</section>
+
+<section class="win" id="posix">
+<div class="tt"><span>Compatibilidade POSIX</span><i>_</i></div>
+<div class="bd cols">
+<div>
+<p>Uma camada ampla sobre as chamadas de sistema. <b>O DOX-OS não é POSIX certificado</b> e não deve ser chamado de “100% POSIX”. O que não é possível devolve erro (<code>ENOSYS</code>, <code>EPERM</code>, <code>EINVAL</code>) em vez de fingir sucesso.</p>
+<h3>Disponível</h3>
+<ul>
+<li>Arquivos: <code>open/openat/creat</code>, <code>read/write/pread/pwrite</code>, <code>lseek</code>, <code>dup/dup2</code>, <code>fcntl</code>, <code>pipe/pipe2</code>, <code>stat</code>, <code>rename</code>, <code>mkdir</code>, <code>opendir/readdir</code>, <code>realpath</code>…</li>
+<li><code>FILE *</code> completo: <code>fopen</code>, <code>fread</code>, <code>fgets</code>, <code>getline</code>, <code>printf</code>/<code>scanf</code> e família</li>
+<li>Processos: <code>fork</code> (COW), <code>exec*</code>, <code>waitpid</code>, grupos e sessões básicas</li>
+<li>Sinais, <code>pthread</code>, mutexes, condições, semáforos sem nome, <code>poll</code>/<code>select</code>, <code>termios</code></li>
+<li>Pipes com buffer de 8 KiB, <code>SIGPIPE</code>/<code>EPIPE</code> corretos</li>
+<li><code>strerror</code> em pt-BR, UTF-8 multibyte básico, <code>setjmp</code>/<code>longjmp</code></li>
+</ul>
+</div>
+<div>
+<h3>Desvios e ausências</h3>
+<ul>
+<li>Sem rede e sem sockets</li>
+<li><code>dlopen</code>/<code>dlsym</code>/<code>dlclose</code> devolvem erro</li>
+<li>Um único usuário, sem permissões reais</li>
+<li>Nomes 8.3, sem links simbólicos ou duros</li>
+<li><code>mknod</code>/<code>mkfifo</code> não criam arquivos especiais; sem <code>sem_open</code></li>
+<li><code>lstat</code> equivale a <code>stat</code></li>
+<li><code>mmap</code> de arquivo é uma cópia, sem write-back</li>
+<li><code>utime</code>, <code>sync</code>, <code>fsync</code> podem ser aceitos sem efeito completo</li>
+<li><code>pthread_cancel</code> não suportado; <code>sigwait</code> aproximado</li>
+<li>Sem <code>/proc</code>, <code>/usr</code> ou <code>/etc</code> completos</li>
+<li>Políticas de tempo real sem garantia de latência</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="win" id="lua">
+<div class="tt"><span>Lua 5.4.9</span><i>_</i></div>
+<div class="bd">
+<p>O Lua oficial roda como programa protegido, junto com o compilador de bytecode <code>luac</code>. O módulo gráfico global <code>dox</code> (nomes em pt-BR) não precisa de <code>require</code>.</p>
+<pre><button class="cp">copiar</button>lua                       -- modo interativo (Ctrl+D sai)
+lua ola.lua
+lua /c/programa/ola.lua Gabriel
+luac -o ola.luac ola.lua
+lua ola.luac</pre>
+<h3>Exemplo gráfico</h3>
+<pre><button class="cp">copiar</button>local j = dox.janela("Ola Lua", 320, 200)
+j:limpar(dox.COR_BRANCO)
+j:circulo(160, 100, 40, dox.COR_VERMELHO, true)
+j:texto(20, 20, "Lua no DOX-OS", dox.COR_PRETO)
+j:apresentar()
+
+while true do
+  local e = j:evento(100)
+  if e and e.tipo == "fechar" then break end
+end
+j:fechar()</pre>
+<div class="cols">
+<div>
+<h3>Módulo <code>dox</code></h3>
+<ul>
+<li><code>dox.versao</code>, <code>dox.versao_lua</code></li>
+<li><code>dox.dormir(ms)</code>, <code>dox.tempo_ms()</code></li>
+<li><code>dox.janela(titulo, largura, altura [, x, y])</code> (padrão x=40, y=40)</li>
+<li><code>dox.COR_*</code> (16 cores)</li>
+</ul>
+<p>Métodos de janela: <code>limpar</code>, <code>retangulo</code>, <code>moldura</code>, <code>linha</code>, <code>circulo</code>, <code>texto</code>, <code>apresentar</code>, <code>evento</code>, <code>fechar</code>, mais <code>largura</code> e <code>altura</code>.</p>
+</div>
+<div>
+<h3>Limitações</h3>
+<ul>
+<li>Sem módulos C dinâmicos; <code>require</code> busca <code>/c/programa/?.lua;./?.lua</code></li>
+<li>Bytecode depende da versão e da arquitetura</li>
+<li>Arquivos em 8.3 e uma única linha de execução por processo</li>
+<li>Para animar, use <code>janela:evento(ms)</code> ou <code>dox.dormir</code>, nunca laços ocupados</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section class="win" id="cc">
+<div class="tt"><span>Compilador interno C/C++</span><i>_</i></div>
+<div class="bd cols">
+<div>
+<p>Escreva, compile e execute sem sair do DOX-OS:</p>
+<pre><button class="cp">copiar</button>COMPILAR fonte.C
+COMPILAR fonte.CPP
+COMPILAR fonte.C saida.ELF</pre>
+<p>Sem nome de saída, ele usa o do fonte com extensão <code>.ELF</code>. Erros em português: <code>fonte:linha: erro: mensagem</code>.</p>
+<h3>Suporta</h3>
+<ul><li>Macros e compilação condicional</li><li>Classes, herança simples e virtuais</li><li>Sobrecarga, modelos, exceções, lambdas com captura</li><li><code>auto</code>, <code>nullptr</code>, partes de <code>std::string/vector/cout</code></li></ul>
+</div>
+<div>
+<h3>Limites</h3>
+<ul>
+<li>Um arquivo-fonte por compilação</li>
+<li><code>#include</code> é ignorado (declarações já embutidas); cabeçalhos próprios não funcionam</li>
+<li>Pré-processador simplificado; sem herança múltipla</li>
+<li>Dedução de modelos limitada; capturas de lambda simplificadas</li>
+<li>Destrutores podem não rodar durante o desenrolar de exceções</li>
+<li>Fontes muito grandes podem estourar a memória do processo</li>
+</ul>
+<div class="info">Para projetos grandes ou com vários arquivos, use a compilação externa autorizada.</div>
+</div>
+</div>
+</section>
+
+<section class="win">
+<div class="tt"><span>Programas incluídos</span><i>_</i></div>
+<div class="bd">
+<div class="grid">
+<div class="card"><b>Sistema</b>Ambiente gráfico, Prompt, Arquivos, Compilador, Lua, LuaC</div>
+<div class="card"><b>Demos</b>Desenho (C), Janela C++, JANELA, JANELA.LUA</div>
+<div class="card"><b>Exemplos</b>OLA, OLACPP, OLA.LUA, ARQUIV.LUA, POSIX</div>
+<div class="card"><b>Testes</b>TESTEPOS (áreas POSIX), FALHA (falha isolada de processo)</div>
+</div>
+</div>
+</section>
+
+<section class="win" id="limites">
+<div class="tt"><span>Limitações conhecidas e segurança</span><i>_</i></div>
+<div class="bd cols">
+<div>
+<h3>Limitações da 1.0</h3>
+<ul>
+<li>Somente x86-64, BIOS ou UEFI com CSM</li>
+<li>Vídeo fixo em 640×480×16, sem aceleração</li>
+<li>USB só UHCI e sem hubs; FAT32 só com nomes 8.3</li>
+<li>Um usuário; sem rede; sem bibliotecas dinâmicas</li>
+<li>Superfície de janela com tamanho fixo após criada</li>
+<li>Biblioteca C++ parcial; compilador de um fonte por vez</li>
+<li>Limites fixos de processos, fios, descritores, canais, terminais e janelas</li>
+<li>Comportamento em hardware real varia conforme firmware e controladores</li>
+</ul>
+</div>
+<div>
+<h3>Uso responsável</h3>
+<ul>
+<li>Prefira máquina virtual ou equipamento de testes</li>
+<li>Faça backup de arquivos importantes</li>
+<li>Confira o pendrive antes de usar o instalador</li>
+<li>Não use em atividades críticas (médicas, industriais, financeiras, de segurança ou infraestrutura)</li>
+<li>Dados não são protegidos contra falha, remoção incorreta da mídia ou desligamento abrupto</li>
+</ul>
+<p>O isolamento de processos reduz o impacto de programas defeituosos, mas não é garantia absoluta de segurança.</p>
+</div>
+</div>
+</section>
+
+<section class="win" id="licenca">
+<div class="tt"><span>Licença e acesso ao código</span><i>_</i></div>
+<div class="bd">
+<div class="note"><b>Projeto acadêmico de código fechado.</b> O DOX-OS é software proprietário, destinado exclusivamente a fins acadêmicos e de estudo. Uso comercial, distribuição, modificação, obras derivadas, engenharia reversa, uso em produção e acesso ou divulgação do código-fonte são proibidos sem autorização prévia, específica e por escrito do titular.</div>
+<p>A licença é a <b>Licença Acadêmica Restritiva do DOX-OS, versão 1.0</b> (© 2026). Receber a ISO, cabeçalhos ou documentação não concede acesso ao código-fonte.</p>
+<h3>Pedir análise para acesso acadêmico ao código</h3>
+<p>Instituições, pesquisadores e estudantes podem solicitar análise pelo canal oficial indicado pelo titular. O pedido deve informar:</p>
+<ul>
+<li>nome completo, instituição e vínculo acadêmico;</li>
+<li>finalidade acadêmica detalhada e partes do sistema a estudar;</li>
+<li>período pretendido e pessoas que terão acesso;</li>
+<li>forma de armazenamento e proteção do material;</li>
+<li>resultados esperados e declaração de que não haverá uso comercial.</li>
+</ul>
+<p>O titular pode aprovar, recusar, limitar ou condicionar o acesso. Se concedido, será pessoal, temporário, intransferível e confidencial.</p>
+<h3>Componentes de terceiros</h3>
+<p>O Lua, de R. Ierusalimschy, L. H. de Figueiredo e W. Celes (PUC-Rio), é distribuído sob licença MIT, e seus avisos devem ser preservados. Componentes de terceiros seguem as próprias licenças.</p>
+<div class="btns">
+<a class="btn" href="https://github.com/devv-gabriel/DOX-OS/blob/main/LICENSE.md">Ler LICENSE.md completa</a>
+<a class="btn" href="https://github.com/devv-gabriel/DOX-OS">Repositório</a>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+DOX-OS 1.0 · projeto acadêmico de código fechado · © 2026 Titular do projeto DOX-OS<br>
+<a href="https://github.com/devv-gabriel/DOX-OS">github.com/devv-gabriel/DOX-OS</a> · <a href="#topo">voltar ao topo ↑</a>
+</footer>
+
+<script>
+(function(){
+  var cores=[["Preto","#000000"],["Marrom","#800000"],["Verde","#008000"],["Oliva","#808000"],["Azul marinho","#000080"],["Roxo","#800080"],["Verde azulado","#008080"],["Prata","#c0c0c0"],["Cinza","#808080"],["Vermelho","#ff0000"],["Verde limão","#00ff00"],["Amarelo","#ffff00"],["Azul","#0000ff"],["Fúcsia","#ff00ff"],["Ciano","#00ffff"],["Branco","#ffffff"]];
+  var p=document.getElementById("paleta");
+  cores.forEach(function(c,i){
+    var d=document.createElement("div");
+    d.style.cssText="flex:1 1 90px;background:"+c[1]+";color:"+(i==0||i==1||i==2||i==4||i==5||i==6||i==8||i==12?"#fff":"#000")+";border:1px solid #000;font:12px monospace";
+    d.textContent=i+" · "+c[0]; p.appendChild(d);
+  });
+  document.querySelectorAll(".tabs").forEach(function(t){
+    var btns=t.querySelectorAll("button"), panes=[], n=t.nextElementSibling;
+    while(n&&n.classList.contains("pane")){panes.push(n);n=n.nextElementSibling}
+    btns.forEach(function(b,i){b.onclick=function(){
+      btns.forEach(function(x,j){x.classList.toggle("on",i==j);panes[j].classList.toggle("on",i==j)});
+    }});
+  });
+  document.querySelectorAll(".cp").forEach(function(b){
+    b.onclick=function(){
+      var pre=b.parentNode, txt=pre.textContent.replace(/^copiar/,"");
+      try{navigator.clipboard.writeText(txt)}catch(e){}
+      b.textContent="copiado!"; setTimeout(function(){b.textContent="copiar"},1200);
+    };
+  });
+  var links=[].slice.call(document.querySelectorAll("#nav a")), secs=links.map(function(a){return document.querySelector(a.getAttribute("href"))});
+  addEventListener("scroll",function(){
+    var y=scrollY+90, cur=-1;
+    secs.forEach(function(s,i){if(s&&s.offsetTop<=y)cur=i});
+    links.forEach(function(a,i){a.classList.toggle("on",i==cur)});
+  },{passive:true});
+})();
+</script>
+</body>
+</html>
