@@ -13,7 +13,7 @@ Licença personalizada, proprietária e não open source.
 
 **Versão 1.0**
 
-Copyright © 2026 — Titular do projeto DOX-OS.  
+Copyright © 2026 — Titular do projeto devv-gabriel DOX-OS.  
 Todos os direitos reservados.
 
 Esta licença regula o acesso e o uso do DOX-OS e de seus materiais
