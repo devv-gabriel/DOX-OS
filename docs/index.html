@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DOX-OS 1.0 — Sistema operacional acadêmico para x86-64</title>
+<meta name="author" content="devv-gabriel">
 <meta name="description" content="DOX-OS: sistema operacional acadêmico de código fechado para x86-64, com ambiente gráfico VGA, camada POSIX, C/C++, Lua 5.4.9 e compilador interno.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23008080'/><text x='50' y='68' font-size='58' text-anchor='middle' font-family='monospace' font-weight='bold' fill='white'>DX</text></svg>">
 <style>
@@ -59,6 +60,18 @@ ul{padding-left:20px}li{margin:2px 0}
 footer{text-align:center;color:#fff;padding:20px 12px 40px;font-size:14px}
 footer a{color:#cff}
 @media(max-width:600px){.win>.bd{padding:12px}}
+
+.banner{margin:0 0 22px;border:2px solid;border-color:#fff #000 #000 #fff;box-shadow:3px 3px 0 #004040;background:var(--silver)}
+.banner .tt{background:linear-gradient(90deg,#800000,#c00000);color:#fff;font-weight:700;padding:4px 8px;font-size:15px;display:flex;justify-content:space-between}
+.banner .tt i{font-style:normal;background:var(--silver);color:#000;padding:0 7px;border:2px solid;border-color:#fff #000 #000 #fff;font-size:12px}
+.banner .bd{margin:8px;background:#fffbe6;border:2px solid;border-color:var(--gray) #fff #fff var(--gray);padding:16px 20px;display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:start}
+.banner .v{font:700 2.6rem/1 Consolas,monospace;color:#800000;background:#000;padding:8px 12px;color:#ff5}
+.banner h2{margin:0 0 6px}
+.banner p{margin:6px 0}
+.banner blockquote{margin:10px 0 0;padding:8px 14px;border-left:6px solid var(--navy);background:#eef;font-style:italic}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chips span{background:#000;color:var(--lime);font:700 13px Consolas,monospace;padding:3px 10px;border:2px solid;border-color:var(--gray) #fff #fff var(--gray)}
+@media(max-width:600px){.banner .bd{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -71,10 +84,23 @@ footer a{color:#cff}
 </header>
 
 <main>
+<aside class="banner" id="v2" aria-label="Aviso sobre o DOX-OS 2.0">
+<div class="tt"><span>⚠ NOVIDADE — Em desenvolvimento</span><i>_</i></div>
+<div class="bd">
+<div class="v">2.0</div>
+<div>
+<h2>O DOX-OS 2.0 está a caminho</h2>
+<p>Uma versão futura, com <b>muitas mudanças</b> que tornam o sistema <b>mais seguro</b>. A 1.0 que você vê neste site continua sendo a versão documentada e atual; a 2.0 ainda está em desenvolvimento e não tem data de lançamento.</p>
+<p><b>Plataformas futuras:</b> está planejada a compatibilidade com outras arquiteturas, além do x86-64 da versão atual.</p>
+<div class="chips"><span>RISC-V</span><span>ARM</span><span>ARM64</span><span>x86 32 bits</span></div>
+<blockquote>Tocar o DOX-OS sozinho tem sido um desafio enorme: núcleo, ambiente gráfico, compilador, documentação, tudo passa pelas mesmas mãos. Mas o que aprendi nesse caminho foi muito maior do que qualquer dificuldade. — devv-gabriel, autor do DOX-OS (<a href="mailto:dev.os@outlook.com">dev.os@outlook.com</a>)</blockquote>
+</div>
+</div>
+</aside>
 <section class="win hero" id="topo">
 <div class="tt"><span>C:\DOX&gt; INICIO.EXE</span><i>_</i></div>
 <div class="bd">
-<p>sistema operacional acadêmico · x86-64 · código fechado</p>
+<p>sistema operacional acadêmico · x86-64 hoje · RISC-V, ARM, ARM64 e x86 32 bits no futuro · código fechado</p>
 <h1>DOX-OS 1.0<span class="cur"></span></h1>
 <p>Um sistema experimental para estudo, ensino e pesquisa: núcleo próprio, ambiente gráfico VGA inspirado no Windows 3.11, processos protegidos por memória, camada POSIX, C/C++, Lua 5.4.9 e um compilador que roda dentro do próprio sistema.</p>
 <div class="btns">
@@ -134,6 +160,7 @@ footer a{color:#cff}
 <li>Programas DOS 16 bits, binários Windows/Linux e bibliotecas dinâmicas</li>
 </ul>
 </div>
+<div style="grid-column:1/-1" class="info"><b>Compatibilidade futura:</b> estão planejados suportes a <b>RISC-V</b>, <b>ARM</b>, <b>ARM64</b> e <b>x86 de 32 bits</b>. Ainda são planos: <b>a versão 1.0 roda somente em x86-64</b>.</div>
 <div style="grid-column:1/-1" class="info">Em computadores apenas com USB 3/xHCI, o firmware pode carregar a etapa inicial, mas o DOX-OS pode não reconhecer teclado ou armazenamento depois de assumir o controle.</div>
 </div>
 </section>
@@ -506,7 +533,7 @@ COMPILAR fonte.C saida.ELF</pre>
 <div>
 <h3>Limitações da 1.0</h3>
 <ul>
-<li>Somente x86-64, BIOS ou UEFI com CSM</li>
+<li>Somente x86-64, BIOS ou UEFI com CSM (RISC-V, ARM, ARM64 e x86 32 bits são planos futuros)</li>
 <li>Vídeo fixo em 640×480×16, sem aceleração</li>
 <li>USB só UHCI e sem hubs; FAT32 só com nomes 8.3</li>
 <li>Um usuário; sem rede; sem bibliotecas dinâmicas</li>
@@ -533,10 +560,10 @@ COMPILAR fonte.C saida.ELF</pre>
 <section class="win" id="licenca">
 <div class="tt"><span>Licença e acesso ao código</span><i>_</i></div>
 <div class="bd">
-<div class="note"><b>Projeto acadêmico de código fechado.</b> O DOX-OS é software proprietário, destinado exclusivamente a fins acadêmicos e de estudo. Uso comercial, distribuição, modificação, obras derivadas, engenharia reversa, uso em produção e acesso ou divulgação do código-fonte são proibidos sem autorização prévia, específica e por escrito do titular.</div>
-<p>A licença é a <b>Licença Acadêmica Restritiva do DOX-OS, versão 1.0</b> (© 2026). Receber a ISO, cabeçalhos ou documentação não concede acesso ao código-fonte.</p>
+<div class="note"><b>Projeto acadêmico de código fechado.</b> O DOX-OS é software proprietário, destinado exclusivamente a fins acadêmicos e de estudo. Uso comercial, distribuição, modificação, obras derivadas, engenharia reversa, uso em produção e acesso ou divulgação do código-fonte são proibidos sem autorização prévia, específica e por escrito do titular, devv-gabriel.</div>
+<p>A licença é a <b>Licença Acadêmica Restritiva do DOX-OS, versão 1.0</b> (© 2026 devv-gabriel, titular do projeto). Receber a ISO, cabeçalhos ou documentação não concede acesso ao código-fonte.</p>
 <h3>Pedir análise para acesso acadêmico ao código</h3>
-<p>Instituições, pesquisadores e estudantes podem solicitar análise pelo canal oficial indicado pelo titular. O pedido deve informar:</p>
+<p>Instituições, pesquisadores e estudantes podem solicitar análise a devv-gabriel, titular do projeto, pelo e-mail <a href="mailto:dev.os@outlook.com">dev.os@outlook.com</a>. O pedido deve informar:</p>
 <ul>
 <li>nome completo, instituição e vínculo acadêmico;</li>
 <li>finalidade acadêmica detalhada e partes do sistema a estudar;</li>
@@ -544,20 +571,21 @@ COMPILAR fonte.C saida.ELF</pre>
 <li>forma de armazenamento e proteção do material;</li>
 <li>resultados esperados e declaração de que não haverá uso comercial.</li>
 </ul>
-<p>O titular pode aprovar, recusar, limitar ou condicionar o acesso. Se concedido, será pessoal, temporário, intransferível e confidencial.</p>
+<p>O titular (devv-gabriel) pode aprovar, recusar, limitar ou condicionar o acesso. Se concedido, será pessoal, temporário, intransferível e confidencial.</p>
 <h3>Componentes de terceiros</h3>
 <p>O Lua, de R. Ierusalimschy, L. H. de Figueiredo e W. Celes (PUC-Rio), é distribuído sob licença MIT, e seus avisos devem ser preservados. Componentes de terceiros seguem as próprias licenças.</p>
 <div class="btns">
 <a class="btn" href="https://github.com/devv-gabriel/DOX-OS/blob/main/LICENSE.md">Ler LICENSE.md completa</a>
 <a class="btn" href="https://github.com/devv-gabriel/DOX-OS">Repositório</a>
+<a class="btn" href="mailto:dev.os@outlook.com?subject=DOX-OS%20-%20Pedido%20de%20acesso%20acad%C3%AAmico">Enviar e-mail</a>
 </div>
 </div>
 </section>
 </main>
 
 <footer>
-DOX-OS 1.0 · projeto acadêmico de código fechado · © 2026 Titular do projeto devv-gabriel DOX-OS<br>
-<a href="https://github.com/devv-gabriel/DOX-OS">github.com/devv-gabriel/DOX-OS</a> · <a href="#topo">voltar ao topo ↑</a>
+DOX-OS 1.0 · projeto acadêmico de código fechado · © 2026 devv-gabriel<br>
+<a href="https://github.com/devv-gabriel/DOX-OS">github.com/devv-gabriel/DOX-OS</a> · <a href="mailto:dev.os@outlook.com">dev.os@outlook.com</a> · <a href="#topo">voltar ao topo ↑</a>
 </footer>
 
 <script>
