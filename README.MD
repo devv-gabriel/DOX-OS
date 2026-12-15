@@ -24,7 +24,7 @@ comportamento do sistema, suas interfaces públicas, comandos,
 limitações e condições de uso. **O código-fonte do DOX-OS não faz
 parte da distribuição pública e não é exposto neste documento.**
 Somente declarações de API, constantes, estruturas públicas, comandos
-e comportamentos observáveis são documentados.
+e comportamentos observáveis são documentados. Ele ainda apresenta limitação gráfica.
 
 > **Aviso importante:** o DOX-OS é software proprietário, de código
 > fechado, destinado exclusivamente a fins acadêmicos e de estudo.
