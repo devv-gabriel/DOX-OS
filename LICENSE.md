@@ -488,6 +488,8 @@ Código-Fonte ou conceder autorizações. Contribuições de código só
 devem ser enviadas mediante acordo prévio e por escrito com o
 Titular.
 
+O Lua, de R. Ierusalimschy, L. H. de Figueiredo e W. Celes (PUC-Rio), é distribuído sob licença MIT, e seus avisos devem ser preservados. Componentes de terceiros seguem as próprias licenças.
+
 ---
 
 **DOX-OS — projeto acadêmico de código fechado.**  
