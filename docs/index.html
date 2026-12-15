@@ -69,6 +69,13 @@ footer a{color:#cff}
 .banner h2{margin:0 0 6px}
 .banner p{margin:6px 0}
 .banner blockquote{margin:10px 0 0;padding:8px 14px;border-left:6px solid var(--navy);background:#eef;font-style:italic}
+.vid{position:relative;background:#000;border:2px solid #444;aspect-ratio:16/9;overflow:hidden}
+.vid video,.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.vid .miss{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:20px;color:var(--lime);font-family:Consolas,monospace}
+.vid.err .miss{display:flex}
+.steps{counter-reset:s;list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:14px 0 0}
+.steps li{counter-increment:s;background:#ececec;border:2px solid;border-color:#fff var(--gray) var(--gray) #fff;padding:10px 12px 10px 44px;position:relative;margin:0}
+.steps li::before{content:counter(s);position:absolute;left:10px;top:9px;background:var(--navy);color:#fff;width:24px;height:24px;text-align:center;font-weight:700;line-height:24px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
 .chips span{background:#000;color:var(--lime);font:700 13px Consolas,monospace;padding:3px 10px;border:2px solid;border-color:var(--gray) #fff #fff var(--gray)}
 @media(max-width:600px){.banner .bd{grid-template-columns:1fr}}
@@ -77,7 +84,7 @@ footer a{color:#cff}
 <body>
 <header class="top" id="nav">
 <b>DOX-OS</b>
-<a href="#visao">Visão geral</a><a href="#requisitos">Requisitos</a><a href="#instalar">Instalação</a>
+<a href="#visao">Visão geral</a><a href="#video">Vídeo</a><a href="#requisitos">Requisitos</a><a href="#instalar">Instalação</a>
 <a href="#gui">Ambiente gráfico</a><a href="#shell">Prompt e consola</a><a href="#arq">Arquitetura</a>
 <a href="#arquivos">Arquivos</a><a href="#dev">Programação</a><a href="#posix">POSIX</a>
 <a href="#lua">Lua</a><a href="#cc">Compilador</a><a href="#limites">Limitações</a><a href="#licenca">Licença</a>
@@ -93,6 +100,7 @@ footer a{color:#cff}
 <p>Uma versão futura, com <b>muitas mudanças</b> que tornam o sistema <b>mais seguro</b>. A 1.0 que você vê neste site continua sendo a versão documentada e atual; a 2.0 ainda está em desenvolvimento e não tem data de lançamento.</p>
 <p><b>Plataformas futuras:</b> está planejada a compatibilidade com outras arquiteturas, além do x86-64 da versão atual.</p>
 <div class="chips"><span>RISC-V</span><span>ARM</span><span>ARM64</span><span>x86 32 bits</span></div>
+<p><a class="btn" href="#video">▶ Ver demonstração em vídeo</a></p>
 <blockquote>Tocar o DOX-OS sozinho tem sido um desafio enorme: núcleo, ambiente gráfico, compilador, documentação, tudo passa pelas mesmas mãos. Mas o que aprendi nesse caminho foi muito maior do que qualquer dificuldade. — devv-gabriel, autor do DOX-OS (<a href="mailto:dev.os@outlook.com">dev.os@outlook.com</a>)</blockquote>
 </div>
 </div>
@@ -131,6 +139,25 @@ footer a{color:#cff}
 <div class="card"><b>FAT32 gravável</b>Nomes 8.3, unidades C: e D:, persistência opcional em pendrive de até 4 GiB.</div>
 <div class="card"><b>Consola estilo DOS</b>Recuperação e administração com comandos clássicos, <code>.BAT</code> e <code>AUTOEXEC.BAT</code>.</div>
 </div>
+</div>
+</section>
+
+<section class="win" id="video">
+<div class="tt"><span>Demonstração: DOX-OS 2.0 em teste</span><i>_</i></div>
+<div class="bd">
+<p>Neste vídeo, <b>devv-gabriel</b> mostra um teste da nova versão em desenvolvimento e o recurso de <b>autorregeneração</b>: mesmo com o <b>servidor gráfico caindo</b>, o sistema <b>inicia tudo de novo</b> por conta própria.</p>
+<div class="vid" id="vid">
+<video id="demo" controls preload="metadata" playsinline>
+<source src="media/demo-2.0.mp4" type="video/mp4">
+</video>
+<div class="miss">Vídeo ainda não encontrado.<br>Coloque o arquivo em media/demo-2.0.mp4 no repositório.</div>
+</div>
+<ol class="steps">
+<li><b>Teste da 2.0</b><br>A nova versão em execução.</li>
+<li><b>Queda do servidor gráfico</b><br>O processo gráfico é derrubado de propósito.</li>
+<li><b>Autorregeneração</b><br>O sistema reinicia tudo sozinho.</li>
+</ol>
+<div class="info">A 2.0 ainda está em desenvolvimento. O comportamento mostrado é de uma versão de testes e pode mudar até o lançamento.</div>
 </div>
 </section>
 
@@ -590,6 +617,10 @@ DOX-OS 1.0 · projeto acadêmico de código fechado · © 2026 devv-gabriel<br>
 
 <script>
 (function(){
+  var v=document.getElementById("demo"),w=document.getElementById("vid");
+  var src=v.querySelector("source");
+  src.addEventListener("error",function(){w.classList.add("err")});
+  v.addEventListener("error",function(){w.classList.add("err")});
   var cores=[["Preto","#000000"],["Marrom","#800000"],["Verde","#008000"],["Oliva","#808000"],["Azul marinho","#000080"],["Roxo","#800080"],["Verde azulado","#008080"],["Prata","#c0c0c0"],["Cinza","#808080"],["Vermelho","#ff0000"],["Verde limão","#00ff00"],["Amarelo","#ffff00"],["Azul","#0000ff"],["Fúcsia","#ff00ff"],["Ciano","#00ffff"],["Branco","#ffffff"]];
   var p=document.getElementById("paleta");
   cores.forEach(function(c,i){
