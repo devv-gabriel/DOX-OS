@@ -65,13 +65,13 @@ footer a{color:#cff}
 .banner .tt{background:linear-gradient(90deg,#800000,#c00000);color:#fff;font-weight:700;padding:4px 8px;font-size:15px;display:flex;justify-content:space-between}
 .banner .tt i{font-style:normal;background:var(--silver);color:#000;padding:0 7px;border:2px solid;border-color:#fff #000 #000 #fff;font-size:12px}
 .banner .bd{margin:8px;background:#fffbe6;border:2px solid;border-color:var(--gray) #fff #fff var(--gray);padding:16px 20px;display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:start}
-.banner .v{font:700 2.6rem/1 Consolas,monospace;color:#800000;background:#000;padding:8px 12px;color:#ff5}
+.banner .v{font:700 2.6rem/1 Consolas,monospace;background:#000;padding:8px 12px;color:#ff5}
 .banner h2{margin:0 0 6px}
 .banner p{margin:6px 0}
 .banner blockquote{margin:10px 0 0;padding:8px 14px;border-left:6px solid var(--navy);background:#eef;font-style:italic}
 .vid{position:relative;background:#000;border:2px solid #444;aspect-ratio:16/9;overflow:hidden}
 .vid video,.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
-.vid .miss{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:20px;color:var(--lime);font-family:Consolas,monospace}
+.vid .miss{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;color:var(--lime);font-family:Consolas,monospace;background:rgba(0,0,0,.9)}
 .vid.err .miss{display:flex}
 .steps{counter-reset:s;list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:14px 0 0}
 .steps li{counter-increment:s;background:#ececec;border:2px solid;border-color:#fff var(--gray) var(--gray) #fff;padding:10px 12px 10px 44px;position:relative;margin:0}
@@ -149,8 +149,9 @@ footer a{color:#cff}
 <div class="vid" id="vid">
 <video id="demo" controls preload="metadata" playsinline>
 <source src="media/cinnamon-2026-12-15T180217-0300.webm" type="video/webm">
+<source src="media/demo-2.0.mp4" type="video/mp4">
 </video>
-<div class="miss">Vídeo ainda não encontrado.<br>Coloque o arquivo em media/demo-2.0.mp4 no repositório.</div>
+<div class="miss">Vídeo não encontrado ou não suportado.<br>Verifique o arquivo em media/cinnamon-2026-12-15T180217-0300.webm</div>
 </div>
 <ol class="steps">
 <li><b>Teste da 2.0</b><br>A nova versão em execução.</li>
@@ -196,20 +197,20 @@ footer a{color:#cff}
 <div class="tt"><span>Inicialização e instalação</span><i>_</i></div>
 <div class="bd">
 <p>O DOX-OS é distribuído em uma <b>única ISO híbrida</b>: serve para CD/DVD, máquina virtual ou gravação em pendrive. Para testar rapidamente:</p>
-<pre><button class="cp">copiar</button>qemu-system-x86_64 -cdrom dox-os.iso -boot d -m 256M</pre>
+<pre><button class="cp" type="button">copiar</button>qemu-system-x86_64 -cdrom dox-os.iso -boot d -m 256M</pre>
 <h3>Sem persistência</h3>
 <p>Rodando só a ISO, o sistema aparece como unidade <b>C: em memória</b>: ideal para demonstração, mas as alterações somem ao desligar ou reiniciar.</p>
 <h3>Com persistência em pendrive</h3>
 <p>O instalador acadêmico autorizado cria duas partições: (1) imagem inicializável; (2) persistência FAT32 rotulada <code>DOXOS</code>, de até 4 GiB, montada como C:.</p>
 <div class="note"><b>Atenção:</b> a instalação apaga todo o conteúdo do pendrive. Confira o dispositivo e mantenha backup.</div>
 <p>O instalador, <code>instalar_no_usb.py</code>, usa só a biblioteca padrão do Python 3, aceita apenas unidades USB removíveis, recusa discos internos e partições soltas, e exige digitar <code>APAGAR</code> para confirmar.</p>
-<div class="tabs" data-t><button class="on">Linux</button><button>Windows</button><button>macOS</button></div>
-<div class="pane on"><pre><button class="cp">copiar</button>python3 instalar_no_usb.py --listar
+<div class="tabs" data-t><button type="button" class="on">Linux</button><button type="button">Windows</button><button type="button">macOS</button></div>
+<div class="pane on"><pre><button class="cp" type="button">copiar</button>python3 instalar_no_usb.py --listar
 sudo python3 instalar_no_usb.py --dispositivo /dev/sdb</pre></div>
-<div class="pane"><pre><button class="cp">copiar</button>:: terminal como administrador
+<div class="pane"><pre><button class="cp" type="button">copiar</button>:: terminal como administrador
 py instalar_no_usb.py --listar
 py instalar_no_usb.py --dispositivo 2</pre></div>
-<div class="pane"><pre><button class="cp">copiar</button>python3 instalar_no_usb.py --listar
+<div class="pane"><pre><button class="cp" type="button">copiar</button>python3 instalar_no_usb.py --listar
 sudo python3 instalar_no_usb.py --dispositivo /dev/disk2</pre></div>
 <h3>Opções do instalador</h3>
 <div class="tw"><table>
@@ -365,7 +366,7 @@ sudo python3 instalar_no_usb.py --dispositivo /dev/disk2</pre></div>
 <p>Programas são executáveis <b>ELF64</b> ligados estaticamente, rodando como processos protegidos. A mistura de idiomas é intencional: a API nativa está em pt-BR (sem acentos nos identificadores), enquanto C, C++, POSIX e Lua mantêm seus nomes em inglês.</p>
 <p>Ponto de entrada: <code>principal</code> (nativo) ou <code>main</code> (portável). Se ambos existirem, <code>principal</code> vence. Os macros <code>DOXOS</code> e <code>__DOXOS__</code> permitem detectar o sistema.</p>
 <h3>Exemplo: janela em C</h3>
-<pre><button class="cp">copiar</button>#include &lt;doxos.h&gt;
+<pre><button class="cp" type="button">copiar</button>#include &lt;doxos.h&gt;
 #include &lt;doxos/janela.h&gt;
 
 int principal(int argc, char **argv) {
@@ -385,7 +386,7 @@ int principal(int argc, char **argv) {
     return 0;
 }</pre>
 <h3>Exemplo: janela em C++</h3>
-<pre><button class="cp">copiar</button>#include &lt;doxos.hpp&gt;
+<pre><button class="cp" type="button">copiar</button>#include &lt;doxos.hpp&gt;
 
 int principal(int, char **) {
     doxos::Janela j("C++", 80, 60, 320, 160);
@@ -474,13 +475,13 @@ int principal(int, char **) {
 <div class="tt"><span>Lua 5.4.9</span><i>_</i></div>
 <div class="bd">
 <p>O Lua oficial roda como programa protegido, junto com o compilador de bytecode <code>luac</code>. O módulo gráfico global <code>dox</code> (nomes em pt-BR) não precisa de <code>require</code>.</p>
-<pre><button class="cp">copiar</button>lua                       -- modo interativo (Ctrl+D sai)
+<pre><button class="cp" type="button">copiar</button>lua                       -- modo interativo (Ctrl+D sai)
 lua ola.lua
 lua /c/programa/ola.lua Gabriel
 luac -o ola.luac ola.lua
 lua ola.luac</pre>
 <h3>Exemplo gráfico</h3>
-<pre><button class="cp">copiar</button>local j = dox.janela("Ola Lua", 320, 200)
+<pre><button class="cp" type="button">copiar</button>local j = dox.janela("Ola Lua", 320, 200)
 j:limpar(dox.COR_BRANCO)
 j:circulo(160, 100, 40, dox.COR_VERMELHO, true)
 j:texto(20, 20, "Lua no DOX-OS", dox.COR_PRETO)
@@ -520,7 +521,7 @@ j:fechar()</pre>
 <div class="bd cols">
 <div>
 <p>Escreva, compile e execute sem sair do DOX-OS:</p>
-<pre><button class="cp">copiar</button>COMPILAR fonte.C
+<pre><button class="cp" type="button">copiar</button>COMPILAR fonte.C
 COMPILAR fonte.CPP
 COMPILAR fonte.C saida.ELF</pre>
 <p>Sem nome de saída, ele usa o do fonte com extensão <code>.ELF</code>. Erros em português: <code>fonte:linha: erro: mensagem</code>.</p>
@@ -618,9 +619,15 @@ DOX-OS 1.0 · projeto acadêmico de código fechado · © 2026 devv-gabriel<br>
 <script>
 (function(){
   var v=document.getElementById("demo"),w=document.getElementById("vid");
-  var src=v.querySelector("source");
-  src.addEventListener("error",function(){w.classList.add("err")});
-  v.addEventListener("error",function(){w.classList.add("err")});
+  function mostrarErroVideo(){w.classList.add("err")}
+  v.addEventListener("error",mostrarErroVideo,true);
+  v.addEventListener("loadedmetadata",function(){w.classList.remove("err")});
+  setTimeout(function(){
+    if(v.networkState===HTMLMediaElement.NETWORK_NO_SOURCE||v.error){
+      mostrarErroVideo();
+    }
+  },1500);
+
   var cores=[["Preto","#000000"],["Marrom","#800000"],["Verde","#008000"],["Oliva","#808000"],["Azul marinho","#000080"],["Roxo","#800080"],["Verde azulado","#008080"],["Prata","#c0c0c0"],["Cinza","#808080"],["Vermelho","#ff0000"],["Verde limão","#00ff00"],["Amarelo","#ffff00"],["Azul","#0000ff"],["Fúcsia","#ff00ff"],["Ciano","#00ffff"],["Branco","#ffffff"]];
   var p=document.getElementById("paleta");
   cores.forEach(function(c,i){
@@ -636,10 +643,23 @@ DOX-OS 1.0 · projeto acadêmico de código fechado · © 2026 devv-gabriel<br>
     }});
   });
   document.querySelectorAll(".cp").forEach(function(b){
+    b.type="button";
     b.onclick=function(){
-      var pre=b.parentNode, txt=pre.textContent.replace(/^copiar/,"");
-      try{navigator.clipboard.writeText(txt)}catch(e){}
-      b.textContent="copiado!"; setTimeout(function(){b.textContent="copiar"},1200);
+      var pre=b.parentNode;
+      var txt=[].slice.call(pre.childNodes)
+        .filter(function(n){return n!==b})
+        .map(function(n){return n.textContent})
+        .join("")
+        .trim();
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(txt).then(function(){
+          b.textContent="copiado!";
+          setTimeout(function(){b.textContent="copiar"},1200);
+        }).catch(function(){
+          b.textContent="erro";
+          setTimeout(function(){b.textContent="copiar"},1200);
+        });
+      }
     };
   });
   var links=[].slice.call(document.querySelectorAll("#nav a")), secs=links.map(function(a){return document.querySelector(a.getAttribute("href"))});
